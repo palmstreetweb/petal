@@ -1,0 +1,139 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-sans), system-ui, sans-serif;
+  --font-serif: var(--font-serif), Georgia, serif;
+  --font-display: var(--font-display), serif;
+  --font-script: var(--font-script), cursive;
+
+  --color-bg: var(--bg);
+  --color-bg-soft: var(--bg-soft);
+  --color-bg-warm: var(--bg-warm);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-deep: var(--accent-deep);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-faint: var(--ink-faint);
+  --color-on-accent: var(--on-accent);
+  --color-leaf: var(--leaf);
+  --color-rule: var(--rule);
+}
+
+:root {
+  /* PETAL — sun-warmed flowers on cream linen */
+  --bg: #FBF4EB;
+  --bg-soft: #F5EBDF;
+  --bg-warm: #EFE0CE;
+  --accent: #D67F95;
+  --accent-soft: #F0CFD7;
+  --accent-deep: #B0596F;
+  --ink: #3E2F2A;
+  --ink-muted: #7A6961;
+  --ink-faint: #B0A292;
+  --on-accent: #FFF8F2;
+  --leaf: #7A8B6A;
+  --rule: rgba(62, 47, 42, 0.14);
+}
+
+html {
+  scroll-behavior: smooth;
+  height: 100%;
+  background-color: var(--bg);
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+::selection {
+  background-color: var(--accent-soft);
+  color: var(--ink);
+}
+
+/* Remove default outlines */
+*:focus { outline: none; }
+*:focus-visible { outline: none; }
+
+a:focus-visible,
+button:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--accent-soft);
+  border-radius: 999px;
+}
+
+input:focus-visible,
+textarea:focus-visible {
+  outline: none;
+}
+
+/* Slow petal float */
+@keyframes float-slow {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  33% { transform: translate(8px, -10px) rotate(2deg); }
+  66% { transform: translate(-5px, -6px) rotate(-1.5deg); }
+}
+.float-slow { animation: float-slow 12s ease-in-out infinite; }
+
+@keyframes float-soft {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(-6px, -8px); }
+}
+.float-soft { animation: float-soft 9s ease-in-out infinite; }
+
+/* Cursor underline drawn-by-hand */
+.hand-underline {
+  background-image: linear-gradient(transparent 92%, var(--accent) 92%, var(--accent) 100%);
+  background-repeat: no-repeat;
+  background-size: 0% 100%;
+  transition: background-size 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.hand-underline:hover,
+.group:hover .hand-underline,
+.hand-underline.is-on {
+  background-size: 100% 100%;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Blob mask helpers (organic shape clips for hero/section frames) */
+.blob-1 {
+  border-radius: 64% 36% 60% 40% / 50% 60% 40% 50%;
+}
+.blob-2 {
+  border-radius: 70% 30% 55% 45% / 35% 65% 35% 65%;
+}
+.blob-3 {
+  border-radius: 50% 50% 60% 40% / 45% 60% 40% 55%;
+}
+
+/* Decorative petal SVGs use currentColor */
+.petal-svg { color: var(--accent); }
+
+/* Grain for organic warmth */
+.warm-grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.08;
+  background-image:
+    radial-gradient(rgba(62,47,42,0.4) 0.6px, transparent 0.6px);
+  background-size: 3px 3px;
+}
